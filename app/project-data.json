@@ -1,0 +1,52 @@
+{
+  "projects": [
+    {
+      "name": "Copilot Onboarding",
+      "owner": "Avery Chen",
+      "status": "In Progress",
+      "recentActivity": "Updated the contributor onboarding flow",
+      "priority": "High",
+      "summary": "Helping new contributors find the right tools and complete their first project."
+    },
+    {
+      "name": "Developer Experience",
+      "owner": "Jordan Lee",
+      "status": "On Track",
+      "recentActivity": "Shipped the preview environment refresh",
+      "priority": "Medium",
+      "summary": "Reducing setup friction across development and preview environments."
+    },
+    {
+      "name": "Security Hardening",
+      "owner": "Morgan Patel",
+      "status": "At Risk",
+      "recentActivity": "Audit findings need owner review",
+      "priority": "High",
+      "summary": "Closing critical access controls and dependency findings before release."
+    },
+    {
+      "name": "Agent Library",
+      "owner": "Sam Rivera",
+      "status": "Planning",
+      "recentActivity": "Reviewed candidate agent templates",
+      "priority": "Medium",
+      "summary": "Building a reusable catalog of specialized agents for common engineering tasks."
+    },
+    {
+      "name": "Community Launch",
+      "owner": "Taylor Kim",
+      "status": "Completed",
+      "recentActivity": "Published the launch retrospective",
+      "priority": "Low",
+      "summary": "Coordinated launch content, documentation, and community feedback."
+    },
+    {
+      "name": "Pulse Analytics",
+      "owner": "Riley Brooks",
+      "status": "In Progress",
+      "recentActivity": "Added weekly project trend views",
+      "priority": "Low",
+      "summary": "Turning project activity into clear, actionable team-level insights."
+    }
+  ]
+}

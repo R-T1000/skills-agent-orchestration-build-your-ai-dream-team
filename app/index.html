@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7fb">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="dashboard" aria-labelledby="dashboard-title">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Team overview</p>
+          <h1 id="dashboard-title">Project Pulse</h1>
+          <p class="dashboard-subtitle">A clear view of active work, ownership, and recent momentum.</p>
+        </div>
+        <div class="header-mark" aria-hidden="true">
+          <span></span>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="Project summary">
+        <div class="summary-item">
+          <span class="summary-label">Active projects</span>
+          <strong id="project-count" class="summary-value">—</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">At risk</span>
+          <strong id="risk-count" class="summary-value">—</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">High priority</span>
+          <strong id="priority-count" class="summary-value">—</strong>
+        </div>
+      </section>
+
+      <section aria-label="Projects">
+        <div class="section-heading">
+          <h2>Project portfolio</h2>
+          <p id="project-status" role="status" aria-live="polite">Loading projects…</p>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+    </main>
+
+    <script>
+      const requiredFields = ["name", "owner", "status", "recentActivity", "priority"];
+
+      const projectGrid = document.querySelector("#project-grid");
+      const projectStatus = document.querySelector("#project-status");
+      const projectCount = document.querySelector("#project-count");
+      const riskCount = document.querySelector("#risk-count");
+      const priorityCount = document.querySelector("#priority-count");
+
+      function normalizeKey(value) {
+        return String(value || "neutral").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      }
+
+      function escapeHtml(value) {
+        const element = document.createElement("div");
+        element.textContent = value;
+        return element.innerHTML;
+      }
+
+      function isValidProject(project) {
+        return project && typeof project === "object" &&
+          requiredFields.every((field) => typeof project[field] === "string" && project[field].trim());
+      }
+
+      function renderCard(project) {
+        const status = project.status.trim();
+        const priority = project.priority.trim();
+        const summary = typeof project.summary === "string" && project.summary.trim()
+          ? project.summary.trim()
+          : "No project summary is available.";
+
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="status-badge status-${normalizeKey(status)}">${escapeHtml(status)}</span>
+            <span class="priority-badge priority-${normalizeKey(priority)}">
+              <span class="priority-dot" aria-hidden="true"></span>
+              <span class="priority-label">Priority:</span> ${escapeHtml(priority)}
+            </span>
+          </div>
+          <h3>${escapeHtml(project.name.trim())}</h3>
+          <p class="project-summary">${escapeHtml(summary)}</p>
+          <dl class="project-details">
+            <div>
+              <dt>Owner</dt>
+              <dd>${escapeHtml(project.owner.trim())}</dd>
+            </div>
+            <div>
+              <dt>Recent activity</dt>
+              <dd>${escapeHtml(project.recentActivity.trim())}</dd>
+            </div>
+          </dl>
+        `;
+        return card;
+      }
+
+      function showMessage(message, type = "info") {
+        projectGrid.innerHTML = "";
+        const state = document.createElement("p");
+        state.className = `dashboard-state ${type}`;
+        state.textContent = message;
+        projectGrid.append(state);
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("./project-data.json");
+          if (!response.ok) {
+            throw new Error(`Unable to load project data (${response.status})`);
+          }
+
+          const data = await response.json();
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error("The project data is not in the expected format.");
+          }
+
+          const projects = data.projects.filter(isValidProject);
+          if (projects.length === 0) {
+            projectCount.textContent = "0";
+            riskCount.textContent = "0";
+            priorityCount.textContent = "0";
+            projectStatus.textContent = "No projects to display";
+            showMessage("No valid projects are available yet.");
+            return;
+          }
+
+          const fragment = document.createDocumentFragment();
+          projects.forEach((project) => fragment.append(renderCard(project)));
+          projectGrid.replaceChildren(fragment);
+
+          projectCount.textContent = String(projects.length);
+          riskCount.textContent = String(projects.filter((project) =>
+            normalizeKey(project.status) === "at-risk").length);
+          priorityCount.textContent = String(projects.filter((project) =>
+            normalizeKey(project.priority) === "high").length);
+
+          const excluded = data.projects.length - projects.length;
+          projectStatus.textContent = excluded
+            ? `${projects.length} projects shown · ${excluded} invalid entries skipped`
+            : `${projects.length} projects`;
+        } catch (error) {
+          projectCount.textContent = "—";
+          riskCount.textContent = "—";
+          priorityCount.textContent = "—";
+          projectStatus.textContent = "Unable to load projects";
+          showMessage("Project data could not be loaded. Start the dashboard with the VS Code launch configuration or a local web server.", "error");
+          console.error(error);
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>
