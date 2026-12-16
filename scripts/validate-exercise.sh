@@ -74,6 +74,9 @@ require_grep 'copilot --allow-all --enable-all-github-mcp-tools' .devcontainer/p
 require_grep 'exec copilot --allow-all --enable-all-github-mcp-tools' .devcontainer/postStart.sh "Folder-open terminal starts Copilot CLI with all GitHub MCP tools"
 require_grep '\.vscode/launch\.json' .github/agents/coder.agent.md "Coder agent can create launch configuration when assigned"
 require_grep 'strict JSON with no comments' .github/agents/coder.agent.md "Coder agent creates deterministic launch JSON"
+for agent_file in .github/agents/*.agent.md; do
+  require_grep '^model: Copilot Fusion$' "$agent_file" "$agent_file uses Copilot Fusion"
+done
 for step_file in .github/steps/1-step.md .github/steps/2-step.md .github/steps/3-step.md .github/steps/4-step.md; do
   require_grep 'copilot --allow-all --enable-all-github-mcp-tools' "$step_file" "$step_file starts Copilot CLI with all GitHub MCP tools"
   require_grep '^> \[!NOTE\]$' "$step_file" "$step_file includes a left-aligned NOTE before the launch command"

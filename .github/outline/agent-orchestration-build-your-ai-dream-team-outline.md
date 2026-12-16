@@ -21,10 +21,10 @@ By the end of this exercise, learners will be able to:
 1. Explain the responsibility of an Orchestrator agent in a multi-agent workflow.
 1. Inspect prebuilt custom agent definitions in `.github/agents/`.
 1. Identify model assignments for the exercise agents:
-   - Orchestrator: Opus 5.5
-   - Planner: Opus 5.5
-   - Coder: GPT-5.5
-   - Designer: Gemini 3.7 Flash
+   - Orchestrator: Copilot Fusion
+   - Planner: Copilot Fusion
+   - Coder: Copilot Fusion
+   - Designer: Copilot Fusion
 1. Use GitHub Copilot CLI in a Codespace terminal as the primary interface.
 1. Ask the Orchestrator to involve the Planner before implementation.
 1. Separate design work from coding work.
@@ -97,7 +97,7 @@ GitHub Copilot CLI can use custom agents stored in `.github/agents/`. In this ex
 
 - `docs/agent-team.md` exists.
 - The file includes `Orchestrator`, `Planner`, `Coder`, and `Designer`.
-- The file includes `Opus 5.5`, `GPT-5.5`, and `Gemini 3.7 Flash`.
+- The file identifies Copilot Fusion as the model for all four agents.
 - The file references `.github/agents/` and Project Pulse.
 
 ## Step 2: Plan Project Pulse
